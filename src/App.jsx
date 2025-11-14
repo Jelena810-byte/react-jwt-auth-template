@@ -1,23 +1,28 @@
-// src/App.jsx
+import { Routes, Route } from "react-router";
+import { useContext } from "react";
 
-import { Routes, Route } from 'react-router'; // Import React Router
+import { UserContext } from "./contexts/UserContext.jsx";
 
-import NavBar from './components/NavBar/NavBar';
-// Import the SignUpForm component
-import SignUpForm from './components/SignUpForm/SignUpForm';
+import NavBar from "./components/NavBar/NavBar.jsx";
+import SignUpForm from "./components/SignUpForm/SignUpForm.jsx";
+import SignInForm from "./components/SignInForm/SignInForm.jsx";
+import Dashboard from "./components/Dashboard/Dashboard.jsx";
+import Landing from "./components/Landing/Landing.jsx";
 
 const App = () => {
+  const { user } = useContext(UserContext);
 
   return (
     <>
       <NavBar />
-      {/* Add the Routes component to wrap our individual routes*/}
+
       <Routes>
-        <Route path='/sign-up' element={<SignUpForm />} />
+        <Route path="/sign-up" element={<SignUpForm />} />
+        <Route path="/sign-in" element={<SignInForm />} />
+        <Route path="/" element={user ? <Dashboard /> : <Landing />} />
       </Routes>
     </>
   );
 };
 
 export default App;
-

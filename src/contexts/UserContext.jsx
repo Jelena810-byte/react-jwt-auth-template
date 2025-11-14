@@ -1,28 +1,21 @@
-// src/contexts/UserContext.jsx
-
-import { createContext, useState } from 'react';
+import { createContext, useState } from "react";
 
 const UserContext = createContext();
 
-function UserProvider({ children }) {
-  // Create state just like you normally would in any other component
-  const [user, setUser] = useState(null);
+const getUserFromToken = () => {
+  const token = localStorage.getItem("token");
 
-  // This is the user state and the setUser function that will update it!
-  // This variable name isn't special; it's just convention to use `value`.
-  const value = { user, setUser };
+  if (!token) return null;
 
-  return (
-    <UserContext.Provider value={value}>
-      {/* The data we pass to the value prop above is now available to */}
-      {/* all the children of the UserProvider component. */}
-      {children}
-    </UserContext.Provider>
-  );
+  return JSON.parse(atob(token.split(".")[1])).payload;
 };
 
-// When components need to use the value of the user context, they will need
-// access to the UserContext object to know which context to access.
-// Therefore, we export it here.
-export { UserProvider, UserContext };
+function UserProvider({ children }) {
+  const [user, setUser] = useState(getUserFromToken());
 
+  const value = { user, setUser };
+
+  return <UserContext.Provider value={value}>{children}</UserContext.Provider>;
+}
+
+export { UserProvider, UserContext };
